@@ -3,8 +3,11 @@
 import { motion } from 'framer-motion';
 import Button from '../ui/Button';
 import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import Image from 'next/image';
 
 export default function Hero() {
+  const [imageError, setImageError] = useState(false);
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -24,22 +27,20 @@ export default function Hero() {
             transition={{ delay: 0.2 }}
             className="w-32 h-32 mx-auto mb-8 rounded-full border-4 border-blue-600 p-1 flex items-center justify-center"
           >
-            {/* Option 1: If you have a profile image */}
-            <img
-              src="/profile.jpg" // Replace with your image path
-              alt="Profile"
-              className="w-full h-full object-cover rounded-full"
-              onError={(e) => {
-  (e.currentTarget as HTMLImageElement).style.display = 'none';
-  const fallback = (e.currentTarget as HTMLImageElement).nextElementSibling as HTMLElement;
-  if (fallback) fallback.style.display = 'flex';
-}}
-            />
-            
-            {/* Option 2: Fallback emoji (shown if image fails to load) */}
-            <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center text-4xl hidden">
-              👨‍💻
-            </div>
+            {!imageError ? (
+              <Image
+                src="/profile.jpg"
+                alt="Sana"
+                width={128}
+                height={128}
+                className="w-full h-full object-cover rounded-full"
+                onError={() => setImageError(true)}
+              />
+            ) : (
+              <div className="w-full h-full rounded-full bg-gray-100 flex items-center justify-center text-4xl">
+                👨‍💻
+              </div>
+            )}
           </motion.div>
 
           <motion.h1 
@@ -48,7 +49,7 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
           >
-            Hi, I'm <span className="text-blue-600"> Sana</span>
+            Hi, I&apos;m <span className="text-blue-600">Sana</span>
           </motion.h1>
           
           <motion.p 

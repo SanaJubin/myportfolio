@@ -30,7 +30,7 @@ export default function About() {
               viewport={{ once: true }}
               className="text-lg text-gray-600 leading-relaxed mb-6"
             >
-              I'm a passionate beginner full-stack developer currently learning and building projects with modern technologies. 
+              I&apos;m a passionate beginner full-stack developer currently learning and building projects with modern technologies. 
               I enjoy creating web applications that are both functional and user-friendly.
             </motion.p>
             
@@ -41,7 +41,7 @@ export default function About() {
               transition={{ delay: 0.2 }}
               className="text-lg text-gray-600 leading-relaxed"
             >
-               I love learning new technologies, contributing to open-source projects, 
+              When I&apos;m not coding, I love learning new technologies, contributing to open-source projects, 
               and exploring the latest trends in web development.
             </motion.p>
           </Card>

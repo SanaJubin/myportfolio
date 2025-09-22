@@ -52,7 +52,7 @@ export default function Contact() {
               viewport={{ once: true }}
               className="text-lg text-gray-600 text-center mb-8"
             >
-              Feel free to reach out if you're looking for a developer, have a question, or just want to connect.
+              Feel free to reach out if you&apos;re looking for a developer, have a question, or just want to connect.
             </motion.p>
 
             <div className="space-y-4">
